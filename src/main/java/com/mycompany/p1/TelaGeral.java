@@ -3,6 +3,8 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.p1;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.JOptionPane;
 
@@ -19,6 +21,11 @@ public class TelaGeral extends javax.swing.JFrame {
      */
     public TelaGeral() {
         initComponents();
+        preencherTabela();
+        Usuario u = new Usuario();
+        String nome = Usuario.getUsuarioLogado();
+      
+        jlabelnome.setText("Bem Vindo Ao Sistema de Cadastro " + nome);
     }
 
     /**
@@ -52,7 +59,7 @@ public class TelaGeral extends javax.swing.JFrame {
         txtdescrible = new javax.swing.JTextArea();
         jButton1 = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
-        jLabel9 = new javax.swing.JLabel();
+        jlabelnome = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
@@ -187,9 +194,8 @@ public class TelaGeral extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
-        jLabel9.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
-        jLabel9.setForeground(new java.awt.Color(255, 51, 0));
-        jLabel9.setText("SISTEMA DE CADASTRO DE ESTUDANTE");
+        jlabelnome.setFont(new java.awt.Font("Arial Black", 0, 18)); // NOI18N
+        jlabelnome.setForeground(new java.awt.Color(255, 51, 0));
 
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
@@ -197,12 +203,12 @@ public class TelaGeral extends javax.swing.JFrame {
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
                 .addGap(79, 79, 79)
-                .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jlabelnome, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGap(53, 53, 53))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jLabel9, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
+            .addComponent(jlabelnome, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE)
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -234,12 +240,13 @@ public class TelaGeral extends javax.swing.JFrame {
         jPanel6.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(0, 0, 0), new java.awt.Color(0, 0, 0)));
 
         jTable1.setBorder(javax.swing.BorderFactory.createEtchedBorder(new java.awt.Color(255, 51, 0), new java.awt.Color(255, 51, 0)));
+        jTable1.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
             },
             new String [] {
-                "Nome", "Curso", "Telefone", "Data", "Descrição", "Sexo"
+                "Nome", "Id", "Curso", "Telefone", "Data", "Sexo", "Matricula", ""
             }
         ));
         jScrollPane2.setViewportView(jTable1);
@@ -308,6 +315,7 @@ public class TelaGeral extends javax.swing.JFrame {
             String telefone = txtnumber.getText();
             String data = txtdate.getText();
             String descricao = txtdescrible.getText();
+            
             String sexo = "";
             if(rbman.isSelected()) sexo = "Masculino";
             if(rbgirl.isSelected()) sexo = "Feminino";
@@ -374,11 +382,12 @@ public class TelaGeral extends javax.swing.JFrame {
                          int dia = Integer.parseInt(partes[0]);
                          int mes = Integer.parseInt(partes[1]);
                          int ano = Integer.parseInt(partes[2]);
+                         String dataParaBanco = String.format("%04d-%02d-%02d", ano, mes, dia);
                      }
                      catch(ArrayIndexOutOfBoundsException e)
                      {
                           JOptionPane.showMessageDialog(this,
-                                    "Deve obedecer o formato de data dia/mes/ano",
+                                    "Deve obedecer o formato de data ano/mes/dia",
                             "Erro",
                             JOptionPane.ERROR_MESSAGE     
                             );
@@ -393,6 +402,7 @@ public class TelaGeral extends javax.swing.JFrame {
                             );
                             return; 
                      }
+                     
                      //Fim exception
                      
                         String[] partes = data.split("/");
@@ -420,20 +430,28 @@ public class TelaGeral extends javax.swing.JFrame {
                             );
                  return;
                         }
+                
                 //end date rule
+               try {
+        Aluno dao000 = new Aluno();
+        dao000.cadastrarCompleto(nome, curso, telefone, data, descricao, sexo, data);
+         // Limpar os campos após o sucesso
+        txtname.setText("");
+        txtnumber.setText("");
+        txtdate.setText("");
+        rbman.isEnabled();
+        rbgirl.isEnabled();
+        txtdescrible.setText("");
+        preencherTabela();
+       
+         
                
-                //Insert Value On List
-                DefaultTableModel modelo = (DefaultTableModel) jTable1.getModel();
-                 
-                     modelo.addRow(new Object[]{
-                            nome,
-                            curso,
-                            telefone,
-                            data,
-                            descricao,
-                            sexo
-                   });
-                         //End
+                         
+        
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(null, "Erro ao salvar: " + e.getMessage());
+    }
+               
                          
                          
            JOptionPane.showMessageDialog(this,
@@ -448,6 +466,36 @@ public class TelaGeral extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+    private void preencherTabela() {
+    try {
+        Aluno dao5 = new Aluno();
+        ResultSet rs = dao5.listarAlunos();
+        
+        // Pegamos o modelo da JTable que você arrastou no design
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setNumRows(0); // Limpa a tabela para não repetir os dados
+
+        while (rs.next()) {
+            // Adiciona uma linha com os dados do banco
+            model.addRow(new Object[]{
+                rs.getString("nome"),
+                rs.getInt("id"),
+                rs.getString("curso"),
+                 rs.getString("telefone"),
+                  rs.getString("data_nascimento"), // Aqui entra sua lógica de inverter a data se quiser
+                  rs.getString("sexo"),
+                rs.getString("matricula")
+               
+               
+                
+            });
+        }
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(this, "Erro ao carregar lista: " + e.getMessage());
+    }
+}
+    
+    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -481,7 +529,6 @@ public class TelaGeral extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -492,6 +539,7 @@ public class TelaGeral extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTabbedPane jTabbedPane1;
     private javax.swing.JTable jTable1;
+    private javax.swing.JLabel jlabelnome;
     private javax.swing.JRadioButton rbgirl;
     private javax.swing.JRadioButton rbman;
     private javax.swing.JTextField txtdate;

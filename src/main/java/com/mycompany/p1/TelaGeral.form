@@ -366,19 +366,19 @@
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Group type="102" alignment="1" attributes="0">
                               <EmptySpace min="-2" pref="79" max="-2" attributes="0"/>
-                              <Component id="jLabel9" max="32767" attributes="0"/>
+                              <Component id="jlabelnome" max="32767" attributes="0"/>
                               <EmptySpace min="-2" pref="53" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                     </DimensionLayout>
                     <DimensionLayout dim="1">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="jLabel9" alignment="0" pref="60" max="32767" attributes="0"/>
+                          <Component id="jlabelnome" alignment="0" pref="60" max="32767" attributes="0"/>
                       </Group>
                     </DimensionLayout>
                   </Layout>
                   <SubComponents>
-                    <Component class="javax.swing.JLabel" name="jLabel9">
+                    <Component class="javax.swing.JLabel" name="jlabelnome">
                       <Properties>
                         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                           <Font name="Arial Black" size="18" style="0"/>
@@ -386,7 +386,6 @@
                         <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                           <Color blue="0" green="33" red="ff" type="rgb"/>
                         </Property>
-                        <Property name="text" type="java.lang.String" value="SISTEMA DE CADASTRO DE ESTUDANTE"/>
                       </Properties>
                     </Component>
                   </SubComponents>
@@ -460,14 +459,19 @@
                                 </EtchetBorder>
                               </Border>
                             </Property>
+                            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+                              <Font name="Segoe UI" size="14" style="0"/>
+                            </Property>
                             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                              <Table columnCount="6" rowCount="0">
+                              <Table columnCount="8" rowCount="0">
                                 <Column editable="true" title="Nome" type="java.lang.Object"/>
+                                <Column editable="true" title="Id" type="java.lang.Object"/>
                                 <Column editable="true" title="Curso" type="java.lang.Object"/>
                                 <Column editable="true" title="Telefone" type="java.lang.Object"/>
                                 <Column editable="true" title="Data" type="java.lang.Object"/>
-                                <Column editable="true" title="Descri&#xe7;&#xe3;o" type="java.lang.Object"/>
                                 <Column editable="true" title="Sexo" type="java.lang.Object"/>
+                                <Column editable="true" title="Matricula" type="java.lang.Object"/>
+                                <Column editable="true" title="" type="java.lang.Object"/>
                               </Table>
                             </Property>
                           </Properties>

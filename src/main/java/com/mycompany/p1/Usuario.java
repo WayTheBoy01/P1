@@ -14,6 +14,10 @@ import java.sql.SQLException;
  * @author hellena
  */
 public class Usuario {
+    private int id;
+    private String login;
+    private String senha;
+    private static String usuarioLogado;
     public boolean autenticarUsuario(String login, String senha) {
         
         String sql = "SELECT * FROM usuarios WHERE login = ? AND senha = ?";
@@ -34,14 +38,15 @@ public class Usuario {
         }
     }
     
-    public boolean cadastrarUsuario(String login, String senha) {
-    String sql = "INSERT INTO usuarios (login, senha) VALUES (?, ?)";
+    public boolean cadastrarUsuario(String login, String senha, String email) {
+    String sql = "INSERT INTO usuarios (login, senha , email) VALUES (?, ?, ?)";
 
     try (Connection conn2 = new ConexaoDB().conectar();
          PreparedStatement stmt = conn2.prepareStatement(sql)) {
 
         stmt.setString(1, login);
         stmt.setString(2, senha);
+        stmt.setString(3, email);
 
         stmt.execute(); // Executa a inserção no banco
         return true;    // Se chegou aqui, deu certo
@@ -60,4 +65,15 @@ public class Usuario {
     
     
 }
+
+    public static void setUsuarioLogado(String nome) {
+        usuarioLogado = nome;
+    }
+
+    // Método para recuperar quem está logado (Get)
+    public static String getUsuarioLogado() {
+        return usuarioLogado;
+    }
+    
+    
 }
