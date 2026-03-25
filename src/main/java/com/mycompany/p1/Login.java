@@ -289,6 +289,7 @@ public class Login extends javax.swing.JFrame {
     Usuario dao = new Usuario();
     if (dao.autenticarUsuario(login, senha)) {
         JOptionPane.showMessageDialog(null, "Logado com sucesso!");
+        Usuario.setUsuarioLogado(login);
         TelaGeral tg = new TelaGeral();
         tg.setVisible(true);
         this.dispose();
@@ -337,8 +338,9 @@ public class Login extends javax.swing.JFrame {
 
     Usuario dao2 = new Usuario();
     
-    if (dao2.cadastrarUsuario(usernew, pass)) {
+    if (dao2.cadastrarUsuario(usernew, pass, email)) {
         JOptionPane.showMessageDialog(null, "Usuário " + usernew + " cadastrado com sucesso!");
+        
         // Limpar os campos após o sucesso
         txtnewuser.setText("");
         txtconf.setText("");
@@ -353,7 +355,7 @@ public class Login extends javax.swing.JFrame {
     
     // Altera para a primeira aba (Login)
     jTabbedPane1.setSelectedIndex(0);
-
+    
     }//GEN-LAST:event_btnsingupActionPerformed
 
     /**
