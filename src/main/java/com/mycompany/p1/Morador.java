@@ -24,7 +24,8 @@ public class Morador {
         this.bloco = bloco;
         this.telefone = telefone;
     }
-
+        
+    
     // Getters e Setters
     public int getId() 
     {
